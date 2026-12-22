@@ -1,0 +1,7 @@
+services:
+ mongodb:
+  image: mongo:8
+  ports:
+   - '27017:27017'
+  volumes:
+   - ./mongo-seed:/docker-entrypoint-initdb.d
