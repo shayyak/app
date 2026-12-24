@@ -5,3 +5,13 @@ services:
    - '27017:27017'
   volumes:
    - ./mongo-seed:/docker-entrypoint-initdb.d
+   - mongo-data:/data/db
+
+ web:
+  build: .
+  image: apples-app:latest
+  ports:
+   - '3000:3000'
+
+volumes:
+  mongo-data:
