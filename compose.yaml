@@ -12,6 +12,8 @@ services:
   image: apples-app:latest
   ports:
    - '3000:3000'
+  environment:
+   - MONGO_URL=mongodb://mongodb:27017
 
 volumes:
   mongo-data:
