@@ -26,11 +26,11 @@ flowchart TB
 ```
 
 
-web is built from the Dockerfile, mongodb is the official image. On first start Mongo runs `seed.js`. The app connects with `MONGO_URL=mongodb://mongodb:27017` . Data is kept in the `mongo-data` volume.
+web is built from the Dockerfile, mongodb is the official image. On first start Mongo runs `seed.js`. The app connects with `MONGO_URL=mongodb://mongodb:27017`. Data is kept in the `mongo-data` volume, so changes survive `docker compose down` / `up`.
 
 ## Running it
 
-to run you need to have docker installed in your machine.
+You need Docker installed on your machine.
 
 ```
 git clone https://github.com/shayyak/app.git
@@ -42,7 +42,7 @@ Open http://localhost:3000. It should say there are 5 apples.
 
 `docker compose ps` should show both `web` and `mongodb` running.
 
-## Checking that it really reads from Mongo and changes accordingly
+## Checking that it reads from Mongo
 
 ```
 docker compose exec mongodb mongosh store
@@ -60,7 +60,7 @@ Refresh the page and it shows 7. The query runs on every request, so no restart 
 ## Cleaning up
 
 ```
-docker compose down       # containers gone, data kept 
+docker compose down       # containers gone, data kept
 docker compose down -v    # data gone too, next up starts from 5 again
 ```
 
